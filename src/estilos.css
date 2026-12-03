@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+body { @apply bg-slate-100 text-slate-800 antialiased; }
+
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 font-semibold transition disabled:opacity-40 disabled:cursor-not-allowed; }
+@utility btn-primario { @apply btn bg-indigo-600 text-white hover:bg-indigo-700 shadow-sm; }
+@utility btn-sec { @apply btn bg-white text-slate-700 border border-slate-300 hover:bg-slate-50; }
+@utility btn-fantasma { @apply btn text-slate-600 hover:bg-slate-200/70; }
+@utility campo { @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200; }
+@utility etiqueta { @apply block text-sm font-semibold text-slate-700 mb-1; }
+@utility tarjeta { @apply bg-white rounded-2xl border border-slate-200 shadow-sm; }
+
+/* Marco de la pantalla simulada del campus */
+.marco-sim { @apply relative bg-white rounded-xl border border-slate-300 shadow-md overflow-hidden; }
+.marco-sim .barra-nav { @apply flex items-center gap-2 bg-slate-200 px-3 py-2 text-xs text-slate-500 border-b border-slate-300; }
+.sim { @apply relative text-[15px] text-slate-800; min-height: 380px; }
+
+.zona-avisos { position: absolute; left: 0; right: 0; bottom: 12px; display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: none; z-index: 60; }
+body > .zona-avisos { position: fixed; top: 76px; bottom: auto; }
+.aviso { @apply rounded-xl px-4 py-2.5 text-sm font-medium shadow-lg max-w-[90%]; animation: entra .25s ease-out; }
+.aviso.saliendo { opacity: 0; transform: translateY(6px); transition: all .35s; }
+@keyframes entra { from { opacity: 0; transform: translateY(8px); } }
+
+.parpadeo { animation: parpadeo 1.1s steps(2, start) infinite; }
+@keyframes parpadeo { to { visibility: hidden; } }
+.marquesina { white-space: nowrap; display: inline-block; padding-left: 100%; animation: marquesina 18s linear infinite; }
+@keyframes marquesina { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+.sacudir { animation: sacudir .35s; }
+@keyframes sacudir { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+.girar { animation: girar .8s linear infinite; }
+@keyframes girar { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .parpadeo, .marquesina, .sacudir { animation: none !important; }
+}
+
+/* Consola de diagnóstico: barra lateral en escritorio, hoja inferior en celular */
+@media (max-width: 1023px) {
+  .consola { position: fixed; inset: auto 0 0 0; max-height: 82vh; z-index: 40; transform: translateY(105%); transition: transform .25s ease; border-radius: 1.25rem 1.25rem 0 0; box-shadow: 0 -10px 40px rgb(0 0 0 / .25); }
+  .consola.abierta { transform: translateY(0); }
+}
